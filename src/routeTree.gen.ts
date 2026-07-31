@@ -18,6 +18,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as SavingsRouteImport } from './routes/savings'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as UnsafeReportRouteImport } from './routes/unsafe-report'
+import { Route as WeeklySummaryRouteImport } from './routes/weekly-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const UnsafeReportRoute = UnsafeReportRouteImport.update({
   path: '/unsafe-report',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeeklySummaryRoute = WeeklySummaryRouteImport.update({
+  id: '/weekly-summary',
+  path: '/weekly-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
   '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
   '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
   '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/savings'
     | '/signup'
     | '/unsafe-report'
+    | '/weekly-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/savings'
     | '/signup'
     | '/unsafe-report'
+    | '/weekly-summary'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/savings'
     | '/signup'
     | '/unsafe-report'
+    | '/weekly-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   SavingsRoute: typeof SavingsRoute
   SignupRoute: typeof SignupRoute
   UnsafeReportRoute: typeof UnsafeReportRoute
+  WeeklySummaryRoute: typeof WeeklySummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnsafeReportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weekly-summary': {
+      id: '/weekly-summary'
+      path: '/weekly-summary'
+      fullPath: '/weekly-summary'
+      preLoaderRoute: typeof WeeklySummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   SavingsRoute: SavingsRoute,
   SignupRoute: SignupRoute,
   UnsafeReportRoute: UnsafeReportRoute,
+  WeeklySummaryRoute: WeeklySummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
