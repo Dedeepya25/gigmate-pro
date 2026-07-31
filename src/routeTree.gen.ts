@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AddWorkRouteImport } from './routes/add-work'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SignupRouteImport } from './routes/signup'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AddWorkRoute = AddWorkRouteImport.update({
   id: '/add-work',
   path: '/add-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -44,6 +50,7 @@ const SignupRoute = SignupRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/add-work' | '/history' | '/login' | '/signup'
+  fullPaths:
+    '/' | '/add-work' | '/assistant' | '/history' | '/login' | '/signup'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/add-work' | '/history' | '/login' | '/signup'
-  id: '__root__' | '/' | '/add-work' | '/history' | '/login' | '/signup'
+  to: '/' | '/add-work' | '/assistant' | '/history' | '/login' | '/signup'
+  id:
+    | '__root__'
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/history'
+    | '/login'
+    | '/signup'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AddWorkRoute: typeof AddWorkRoute
+  AssistantRoute: typeof AssistantRoute
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
@@ -93,6 +111,13 @@ declare module '@tanstack/react-router' {
       path: '/add-work'
       fullPath: '/add-work'
       preLoaderRoute: typeof AddWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -122,6 +147,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddWorkRoute: AddWorkRoute,
+  AssistantRoute: AssistantRoute,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
