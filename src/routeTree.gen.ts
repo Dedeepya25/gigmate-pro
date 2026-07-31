@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AddWorkRouteImport } from './routes/add-work'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ComplaintRouteImport } from './routes/complaint'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SavingsRouteImport } from './routes/savings'
@@ -30,6 +31,11 @@ const AddWorkRoute = AddWorkRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplaintRoute = ComplaintRouteImport.update({
+  id: '/complaint',
+  path: '/complaint',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
   '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/savings': typeof SavingsRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
   '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/savings': typeof SavingsRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/add-work': typeof AddWorkRoute
   '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
   '/savings': typeof SavingsRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/add-work'
     | '/assistant'
+    | '/complaint'
     | '/history'
     | '/login'
     | '/savings'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/add-work'
     | '/assistant'
+    | '/complaint'
     | '/history'
     | '/login'
     | '/savings'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/add-work'
     | '/assistant'
+    | '/complaint'
     | '/history'
     | '/login'
     | '/savings'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AddWorkRoute: typeof AddWorkRoute
   AssistantRoute: typeof AssistantRoute
+  ComplaintRoute: typeof ComplaintRoute
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
   SavingsRoute: typeof SavingsRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complaint': {
+      id: '/complaint'
+      path: '/complaint'
+      fullPath: '/complaint'
+      preLoaderRoute: typeof ComplaintRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddWorkRoute: AddWorkRoute,
   AssistantRoute: AssistantRoute,
+  ComplaintRoute: ComplaintRoute,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
   SavingsRoute: SavingsRoute,
