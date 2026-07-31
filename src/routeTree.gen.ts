@@ -14,6 +14,7 @@ import { Route as AddWorkRouteImport } from './routes/add-work'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as SavingsRouteImport } from './routes/savings'
 import { Route as SignupRouteImport } from './routes/signup'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavingsRoute = SavingsRouteImport.update({
+  id: '/savings',
+  path: '/savings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRoutesById {
@@ -70,14 +78,28 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRoute
   '/history': typeof HistoryRoute
   '/login': typeof LoginRoute
+  '/savings': typeof SavingsRoute
   '/signup': typeof SignupRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/add-work' | '/assistant' | '/history' | '/login' | '/signup'
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/history'
+    | '/login'
+    | '/savings'
+    | '/signup'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/add-work' | '/assistant' | '/history' | '/login' | '/signup'
+  to:
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/history'
+    | '/login'
+    | '/savings'
+    | '/signup'
   id:
     | '__root__'
     | '/'
@@ -85,6 +107,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/history'
     | '/login'
+    | '/savings'
     | '/signup'
   fileRoutesById: FileRoutesById
 }
@@ -94,6 +117,7 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRoute
   HistoryRoute: typeof HistoryRoute
   LoginRoute: typeof LoginRoute
+  SavingsRoute: typeof SavingsRoute
   SignupRoute: typeof SignupRoute
 }
 
@@ -134,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/savings': {
+      id: '/savings'
+      path: '/savings'
+      fullPath: '/savings'
+      preLoaderRoute: typeof SavingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -150,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRoute,
   HistoryRoute: HistoryRoute,
   LoginRoute: LoginRoute,
+  SavingsRoute: SavingsRoute,
   SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
