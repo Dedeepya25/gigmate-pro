@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AddWorkRouteImport } from './routes/add-work'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ComplaintRouteImport } from './routes/complaint'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SavingsRouteImport } from './routes/savings'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as UnsafeReportRouteImport } from './routes/unsafe-report'
+import { Route as WeeklySummaryRouteImport } from './routes/weekly-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AddWorkRoute = AddWorkRouteImport.update({
+  id: '/add-work',
+  path: '/add-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplaintRoute = ComplaintRouteImport.update({
+  id: '/complaint',
+  path: '/complaint',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavingsRoute = SavingsRouteImport.update({
+  id: '/savings',
+  path: '/savings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsafeReportRoute = UnsafeReportRouteImport.update({
+  id: '/unsafe-report',
+  path: '/unsafe-report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeeklySummaryRoute = WeeklySummaryRouteImport.update({
+  id: '/weekly-summary',
+  path: '/weekly-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/savings': typeof SavingsRoute
+  '/signup': typeof SignupRoute
+  '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/savings': typeof SavingsRoute
+  '/signup': typeof SignupRoute
+  '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/add-work': typeof AddWorkRoute
+  '/assistant': typeof AssistantRoute
+  '/complaint': typeof ComplaintRoute
+  '/history': typeof HistoryRoute
+  '/login': typeof LoginRoute
+  '/profile': typeof ProfileRoute
+  '/savings': typeof SavingsRoute
+  '/signup': typeof SignupRoute
+  '/unsafe-report': typeof UnsafeReportRoute
+  '/weekly-summary': typeof WeeklySummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/complaint'
+    | '/history'
+    | '/login'
+    | '/profile'
+    | '/savings'
+    | '/signup'
+    | '/unsafe-report'
+    | '/weekly-summary'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/complaint'
+    | '/history'
+    | '/login'
+    | '/profile'
+    | '/savings'
+    | '/signup'
+    | '/unsafe-report'
+    | '/weekly-summary'
+  id:
+    | '__root__'
+    | '/'
+    | '/add-work'
+    | '/assistant'
+    | '/complaint'
+    | '/history'
+    | '/login'
+    | '/profile'
+    | '/savings'
+    | '/signup'
+    | '/unsafe-report'
+    | '/weekly-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AddWorkRoute: typeof AddWorkRoute
+  AssistantRoute: typeof AssistantRoute
+  ComplaintRoute: typeof ComplaintRoute
+  HistoryRoute: typeof HistoryRoute
+  LoginRoute: typeof LoginRoute
+  ProfileRoute: typeof ProfileRoute
+  SavingsRoute: typeof SavingsRoute
+  SignupRoute: typeof SignupRoute
+  UnsafeReportRoute: typeof UnsafeReportRoute
+  WeeklySummaryRoute: typeof WeeklySummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +182,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/add-work': {
+      id: '/add-work'
+      path: '/add-work'
+      fullPath: '/add-work'
+      preLoaderRoute: typeof AddWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/complaint': {
+      id: '/complaint'
+      path: '/complaint'
+      fullPath: '/complaint'
+      preLoaderRoute: typeof ComplaintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/savings': {
+      id: '/savings'
+      path: '/savings'
+      fullPath: '/savings'
+      preLoaderRoute: typeof SavingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsafe-report': {
+      id: '/unsafe-report'
+      path: '/unsafe-report'
+      fullPath: '/unsafe-report'
+      preLoaderRoute: typeof UnsafeReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weekly-summary': {
+      id: '/weekly-summary'
+      path: '/weekly-summary'
+      fullPath: '/weekly-summary'
+      preLoaderRoute: typeof WeeklySummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AddWorkRoute: AddWorkRoute,
+  AssistantRoute: AssistantRoute,
+  ComplaintRoute: ComplaintRoute,
+  HistoryRoute: HistoryRoute,
+  LoginRoute: LoginRoute,
+  ProfileRoute: ProfileRoute,
+  SavingsRoute: SavingsRoute,
+  SignupRoute: SignupRoute,
+  UnsafeReportRoute: UnsafeReportRoute,
+  WeeklySummaryRoute: WeeklySummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
